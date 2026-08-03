@@ -2253,15 +2253,15 @@ async def main():
     logger.info(f"Developer: {DEVELOPER_ID}")
     logger.info(f"Loaded APIs: {len(ULTIMATE_APIS)}")
     
-    try:
-    # Start polling
-    await dp.start_polling(bot)
-except Exception as e:
-    logger.error(f"Bot crashed: {e}")
-    logger.info("Restarting in 5 seconds...")
-    await asyncio.sleep(5)
-    # Restart
-    await main()
+      try:
+        # Start polling
+        await dp.start_polling(bot)
+    except Exception as e:
+        logger.error(f"Bot crashed: {e}")
+        logger.info("Restarting in 5 seconds...")
+        await asyncio.sleep(5)
+        # Restart
+        await main()
 
 if __name__ == "__main__":
     # Run the bot
